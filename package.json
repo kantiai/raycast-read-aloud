@@ -1,0 +1,26 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "read-aloud-offline",
+  "title": "Read Aloud - Offline Voice",
+  "description": "Read selected text, the clipboard or a typed sentence aloud with an English voice that works offline, without an account or API key.",
+  "icon": "icon.png",
+  "author": "kantiai",
+  "platforms": ["macOS", "Windows"],
+  "categories": ["Productivity", "Media"],
+  "license": "MIT",
+  "commands": [
+    { "name": "read-selected-text", "title": "Read Selected Text", "description": "Read the selected text aloud, in any app.", "mode": "no-view" },
+    { "name": "read-clipboard", "title": "Read Clipboard", "description": "Read the text on the clipboard aloud.", "mode": "no-view" },
+    {
+      "name": "say-text",
+      "title": "Say Text",
+      "description": "Say the sentence you type.",
+      "mode": "no-view",
+      "arguments": [{ "name": "text", "type": "text", "placeholder": "Your tea is ready.", "required": true }]
+    },
+    { "name": "stop-reading", "title": "Stop Reading", "description": "Stop the voice at once.", "mode": "no-view" }
+  ],
+  "dependencies": { "@raycast/api": "^1.104.0", "@raycast/utils": "^2.2.0" },
+  "devDependencies": { "@raycast/eslint-config": "^2.0.4", "@types/node": "^22.0.0", "@types/react": "^19.0.0", "eslint": "^9.22.0", "prettier": "^3.5.3", "typescript": "^5.8.2" },
+  "scripts": { "build": "ray build", "dev": "ray develop", "lint": "ray lint", "fix-lint": "ray lint --fix", "publish": "npx @raycast/api@latest publish" }
+}
