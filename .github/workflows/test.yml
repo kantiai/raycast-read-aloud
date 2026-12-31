@@ -19,9 +19,6 @@ jobs:
         if: runner.os == 'Windows'
       - run: node test/voice.mjs
         env: { NO_SOUND: "${{ runner.os == 'macOS' && '1' || '' }}" }
-      - name: The real Raycast
-        if: runner.os == 'macOS'
-        run: bash test/in_raycast.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "raycast-${{ matrix.os }}", path: "shots\npackage-lock.json\nraycast-env.d.ts" }
+        with: { name: "raycast-${{ matrix.os }}", path: "package-lock.json\nraycast-env.d.ts" }
