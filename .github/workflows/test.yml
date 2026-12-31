@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 jobs:
   test:
-    strategy: { matrix: { os: [macos-15, windows-2025] }, fail-fast: false }
+    strategy: { matrix: { os: [macos-26, windows-2025] }, fail-fast: false }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
