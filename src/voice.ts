@@ -76,7 +76,10 @@ export function wav(pcm: Int16Array) {
 function play(file: string, onStart: (pid: number) => void) {
   const [command, args] =
     process.platform === "win32"
-      ? ["powershell", ["-NoProfile", "-Command", `(New-Object Media.SoundPlayer '${file.replace(/'/g, "''")}').PlaySync()`]]
+      ? [
+          "powershell",
+          ["-NoProfile", "-Command", `(New-Object Media.SoundPlayer '${file.replace(/'/g, "''")}').PlaySync()`],
+        ]
       : ["/usr/bin/afplay", [file]];
   return new Promise<void>((resolve, reject) => {
     const p = spawn(command, args, { stdio: "ignore", windowsHide: true });
