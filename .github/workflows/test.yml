@@ -4,14 +4,14 @@ on:
   workflow_dispatch:
 jobs:
   test:
-    strategy: { matrix: { os: [macos-26, windows-2025] }, fail-fast: false }
+    strategy: { matrix: { os: [macos-15-intel, windows-2025] }, fail-fast: false }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npx ray build -e dist -o out
       - run: npx eslint src && npx prettier --check "src/**/*.ts"
         shell: bash
