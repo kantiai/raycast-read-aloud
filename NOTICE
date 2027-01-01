@@ -6,3 +6,7 @@ Copyright (C) 1993-2015 Carnegie Mellon University. Its licence is in CMUDICT-LI
 
 The voice was trained on speech made by Ming-3.0-tts-0.5B (MIT, Copyright (c) 2025 inclusionAI).
 Kokoro 82M (Apache-2.0) was used to time the training clips. No code or weights of either are included.
+
+WebAssembly SIMD browser kernels adapted from Warp (warp-tts),
+Copyright 2026 Chuanqi Sun (https://github.com/chuanqisun/warp-tts),
+licensed under the Apache License, Version 2.0.

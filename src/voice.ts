@@ -5,6 +5,10 @@ import path from "node:path";
 const RATE = 24000;
 const LONGEST = 280;
 
+// Two builds of the same voice. The faster one needs vector instructions, and this asks for them.
+// prettier-ignore
+const FAST = WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,7,1,96,2,123,123,1,123,3,2,1,0,10,11,1,9,0,32,0,32,1,253,186,1,11]));
+
 type Exports = {
   memory: WebAssembly.Memory;
   kanti_init(): void;
@@ -16,7 +20,8 @@ type Exports = {
 /** The voice. say() gives 24 kHz mono samples. */
 export function loadVoice(wasmFile: string) {
   let chunks: Int16Array[] = [];
-  const instance = new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(wasmFile)), {
+  const file = FAST ? wasmFile.replace(/kanti\.wasm$/, "kanti-simd.wasm") : wasmFile;
+  const instance = new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(file)), {
     env: {
       on_pcm(at: number, n: number) {
         chunks.push(new Int16Array(voice.memory.buffer, at, n).slice());

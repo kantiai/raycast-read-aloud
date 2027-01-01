@@ -32,6 +32,6 @@ The commands are then in Raycast, and they stay there after you stop `npm run de
 
 ## About the voice
 
-English, 262 KB, and it runs on your computer. Your text is not sent anywhere.
+English, one file of 355 KB, and it runs on your computer. Your text is not sent anywhere.
 
 The extension has the MIT License. The voice file `assets/kanti.wasm` has the Apache License 2.0, see `LICENSE-VOICE`, `NOTICE` and `CMUDICT-LICENSE`.
